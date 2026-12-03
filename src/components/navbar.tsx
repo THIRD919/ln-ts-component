@@ -1,4 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
+import FacebookRounded from "@mui/icons-material/FacebookRounded";
+import MenuRounded from "@mui/icons-material/MenuRounded";
+import CloseRounded from "@mui/icons-material/CloseRounded";
+import ChatBubbleOutlineRounded from "@mui/icons-material/ChatBubbleOutlineRounded";
+import novelLogo from "../image/footer logo/logoNovel 1.png";
+
 
 type NavItem = { label: string; href: string };
 
@@ -106,74 +113,136 @@ const menuItems: MenuItem[] = [
   },
 ];
 
-const socialItems: NavItem[] = [
-  { label: "facebook", href: "https://www.facebook.com/NOVEL.VMCMU/" },
-  { label: "line", href: "https://line.me/" },
-];
+const navLinkClasses = "relative flex min-h-12 w-full items-center justify-between gap-1 rounded-[10px] border-0 px-3.5 py-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 hover:bg-[#edf5f9] hover:text-[#14577b] min-[992px]:min-h-11 min-[992px]:w-auto min-[992px]:px-2.5 min-[992px]:py-2.5 min-[1200px]:px-[13px]";
+const submenuLinkClasses = "block rounded-lg text-[13px] leading-[1.6] text-[#4a6270] transition-colors duration-150 hover:bg-[#edf5f9] hover:text-[#15577c]";
+const panelClasses = "my-2 rounded-xl border border-[#e0eaf0] bg-[#f7fafc] min-[992px]:absolute min-[992px]:my-0 min-[992px]:rounded-2xl min-[992px]:bg-white min-[992px]:shadow-[0_8px_20px_#153b5410,0_24px_56px_#153b541a]";
 
 export default function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const closeMenus = () => {
+    setOpenMenu(null);
+    setIsMobileOpen(false);
+  };
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setOpenMenu(null);
+        setIsMobileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, []);
 
   return (
-    <>
-      <nav className="navbar">
-        <ul className="nav-menu">
-          {menuItems.map((item) => {
-            const isOpen = openMenu === item.label;
-
-            return (
-              <li key={item.label}>
-                {item.href ? (
-                  <a href={item.href}>{item.label}</a>
-                ) : (
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenMenu(isOpen ? null : item.label)}
-                  >
-                    
-                    {item.label}
-                  </button>
-                )}
-
-                {isOpen && item.children && (
-                  <ul>
-                    {item.children.map((link) => (
-                      <li key={link.href}>
-                        <a href={link.href}>{link.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {isOpen && item.groups && (
-                  <div>
-                    {item.groups.map((group) => (
-                      <div key={group.title}>
-                        <h3>{group.title}</h3>
-                        <ul>
-                          {group.items.map((link) => (
-                            <li key={link.href}>
-                              <a href={link.href}>{link.label}</a>
-                            </li>
-                          ))}
-                        </ul>
+    <nav
+      ref={navRef}
+      className="sticky top-0 z-50 border-t-4 border-t-[#15577c] border-b border-b-[#e3edf2] bg-white text-[#254454] shadow-[0_4px_12px_#17456106,0_12px_32px_#17456108] [&_a]:no-underline [&_button]:cursor-pointer [&_a:focus-visible]:outline-3 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#4b9cbb] [&_button:focus-visible]:outline-3 [&_button:focus-visible]:outline-offset-4 [&_button:focus-visible]:outline-[#4b9cbb] motion-reduce:[&_*]:transition-none"
+      aria-label="เมนูหลัก"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (openMenu) {
+          const index = menuItems.findIndex((item) => item.label === openMenu);
+          menuRefs.current[index]?.focus();
+          setOpenMenu(null);
+        } else if (isMobileOpen) {
+          setIsMobileOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+    >
+      <div className="relative mx-auto flex min-h-20 max-w-[1440px] flex-wrap items-center justify-between gap-0 px-5 py-2.5 min-[992px]:min-h-[100px] min-[992px]:flex-nowrap min-[992px]:gap-4 min-[992px]:px-6 min-[992px]:py-3 min-[1200px]:gap-7 min-[1200px]:px-10">
+        <a className="flex shrink-0 items-center gap-2 min-[480px]:gap-3" href="/" aria-label="NOVEL CMU หน้าหลัก" onClick={closeMenus}>
+          <img className="h-[52px] w-12 object-contain min-[992px]:h-[68px] min-[992px]:w-16" src={novelLogo} alt="" width="64" height="68" />
+          <span className="grid gap-0.5">
+            <span className="text-xl leading-[1.2] font-bold text-[#15577c] min-[480px]:text-[21px] min-[1200px]:text-[25px]">NOVEL <span className="text-[#9267a6]">CMU</span></span>
+            <span className="text-[9px] leading-[1.6] text-[#647985] min-[480px]:text-[10px] min-[992px]:hidden min-[1200px]:block min-[1200px]:text-[11px]">ศูนย์สุขภาพสัตว์ มหาวิทยาลัยเชียงใหม่</span>
+          </span>
+        </a>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="flex size-11 items-center justify-center rounded-xl border border-[#dfebf1] bg-[#f4f8fa] text-[#15577c] min-[992px]:hidden"
+          aria-expanded={isMobileOpen}
+          aria-controls="primary-navigation"
+          aria-label={isMobileOpen ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"}
+          onClick={() => { setIsMobileOpen(!isMobileOpen); setOpenMenu(null); }}
+        >
+          {isMobileOpen ? <CloseRounded /> : <MenuRounded />}
+        </button>
+        <div id="primary-navigation" className={`${isMobileOpen ? "flex" : "hidden"} max-h-[calc(100dvh-100px)] basis-full flex-col items-stretch gap-4 overflow-y-auto pt-4 pb-2 min-[992px]:flex min-[992px]:max-h-none min-[992px]:basis-auto min-[992px]:flex-row min-[992px]:items-center min-[992px]:gap-3 min-[992px]:overflow-visible min-[992px]:p-0 min-[1200px]:gap-6`}>
+          <ul className="m-0 flex list-none flex-col items-stretch gap-1 p-0 min-[992px]:flex-row min-[992px]:items-center">
+            {menuItems.map((item, index) => {
+              const isOpen = openMenu === item.label;
+              const panelId = `nav-panel-${index}`;
+              const isCurrent = Boolean(item.href && (window.location.pathname === `/${item.href}` || (item.href === "home" && window.location.pathname === "/")));
+              return (
+                <li key={item.label} className={item.groups ? "static" : "relative"}>
+                  {item.href ? (
+                    <a className={`${navLinkClasses} text-[#3e5664] aria-[current=page]:bg-[#edf5f9] aria-[current=page]:text-[#14577b] min-[992px]:aria-[current=page]:after:absolute min-[992px]:aria-[current=page]:after:bottom-[3px] min-[992px]:aria-[current=page]:after:left-1/2 min-[992px]:aria-[current=page]:after:h-[3px] min-[992px]:aria-[current=page]:after:w-4 min-[992px]:aria-[current=page]:after:-translate-x-1/2 min-[992px]:aria-[current=page]:after:rounded min-[992px]:aria-[current=page]:after:bg-[#15577c] min-[992px]:aria-[current=page]:after:content-['']`} href={item.href} aria-current={isCurrent ? "page" : undefined} onClick={closeMenus}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <button
+                      ref={(element) => { menuRefs.current[index] = element; }}
+                      id={`nav-trigger-${index}`}
+                      type="button"
+                      className={`${navLinkClasses} ${isOpen ? "bg-[#edf5f9] text-[#14577b]" : "bg-transparent text-[#3e5664]"}`}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenMenu(isOpen ? null : item.label)}
+                    >
+                      {item.label}<ExpandMoreRounded className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-[#15577c]" : "text-[#8296a2]"}`} fontSize="small" />
+                    </button>
+                  )}
+                  {isOpen && item.children && (
+                    <ul id={panelId} className={`${panelClasses} list-none p-1.5 min-[992px]:top-[calc(100%+14px)] min-[992px]:right-0 min-[992px]:w-max min-[992px]:min-w-60 min-[992px]:max-w-[min(340px,90vw)] min-[992px]:p-2.5`} aria-labelledby={`nav-trigger-${index}`}>
+                      {item.children.map((link) => (
+                        <li key={link.href}><a className={`${submenuLinkClasses} px-3.5 py-[11px]`} href={link.href} onClick={closeMenus}>{link.label}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                  {isOpen && item.groups && (
+                    <div id={panelId} className={`${panelClasses} p-4 min-[992px]:inset-x-6 min-[992px]:top-[calc(100%-2px)] min-[992px]:max-h-[calc(100dvh-125px)] min-[992px]:overflow-y-auto min-[992px]:p-6`} aria-labelledby={`nav-trigger-${index}`}>
+                      <div className="mb-[22px] flex items-baseline justify-between gap-3 border-b border-[#e5edf2] pb-4">
+                        <span className="text-lg font-bold text-[#15577c]">บริการของเรา</span><span className="hidden text-xs text-[#718591] min-[992px]:block">ดูแลทุกช่วงชีวิตของสัตว์เลี้ยง</span>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        {socialItems.map((item) => (
-          <li key={item.href}>
-            <a href={item.href} target="_blank" rel="noreferrer">
-              {item.label}
+                      <div className="grid grid-cols-1 items-start gap-x-4 gap-y-6 min-[480px]:grid-cols-2 min-[992px]:grid-cols-[2fr_1fr_1fr] min-[992px]:gap-6">
+                        {item.groups.map((group, groupIndex) => (
+                          <div key={group.title} className={groupIndex === 0 ? "min-[480px]:col-span-2 min-[992px]:col-span-1 min-[992px]:row-span-2" : undefined}>
+                            <h3 className="mb-2.5 border-l-[3px] border-[#8ebed1] pl-2.5 text-sm font-bold text-[#15577c]">{group.title}</h3>
+                            <ul className={groupIndex === 0 ? "m-0 grid list-none grid-cols-1 gap-x-2 p-0 min-[480px]:grid-cols-2" : "m-0 list-none p-0"}>
+                              {group.items.map((link) => (
+                                <li key={link.href}><a className={`${submenuLinkClasses} px-2.5 py-[7px]`} href={link.href} onClick={closeMenus}>{link.label}</a></li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="flex gap-2 border-t border-[#e3edf2] pt-4 min-[992px]:border-t-0 min-[992px]:border-l min-[992px]:pt-0 min-[992px]:pl-3 min-[1200px]:pl-5" aria-label="ช่องทางโซเชียล">
+            <a className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#edf5f9] text-[#15577c] transition duration-150 hover:-translate-y-0.5 hover:bg-[#dfedf5]" href="https://www.facebook.com/NOVEL.VMCMU/" target="_blank" rel="noreferrer" aria-label="Facebook (เปิดแท็บใหม่)">
+              <FacebookRounded fontSize="small" />
             </a>
-          </li>
-        ))}
-      </nav>
-    </>
+            <a className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl bg-[#edf7ef] px-3 text-xs font-bold text-[#237442] transition duration-150 hover:-translate-y-0.5 hover:bg-[#dff0e3]" href="https://line.me/" target="_blank" rel="noreferrer" aria-label="LINE (เปิดแท็บใหม่)">
+              <ChatBubbleOutlineRounded fontSize="small" /><span>LINE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 }

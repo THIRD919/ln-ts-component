@@ -9,8 +9,8 @@ function App() {
     <>
       <Navbar />
       <Banner />
-      <Header />
       <News />
+      <Header />
       <hr />
       <h2>Hello</h2>
       <hr />

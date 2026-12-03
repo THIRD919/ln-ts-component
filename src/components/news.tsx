@@ -49,7 +49,9 @@ export default function News() {
 
   return (
     <Container maxWidth="md">
-      <h1>ข่าวประชาสัมพันธ์</h1>
+      <div>
+        <h1>ข่าวประชาสัมพันธ์</h1>
+      </div>
       {loading && <p>กำลังโหลด...</p>}
       {error && <p>เกิดข้อผิดพลาด: {error}</p>}
       <Grid container spacing={2}>
