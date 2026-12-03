@@ -2,6 +2,7 @@ import Banner from "./components/banner";
 import Footer from "./components/footer";
 import Header from "./components/header";
 import Navbar from "./components/navbar";
+import News from "./components/news";
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       <Navbar />
       <Banner />
       <Header />
+      <News />
       <hr />
       <h2>Hello</h2>
       <hr />
