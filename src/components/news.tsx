@@ -7,6 +7,9 @@ import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
+import Pagination from "@mui/material/Pagination";
+
+const PER_PAGE = 6; // จำนวนข่าวต่อหน้า
 
 async function getData() {
   const res = await fetch("https://melivecode.com/api/attractions");
@@ -27,6 +30,15 @@ export default function News() {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+
+  // คำนวณจำนวนหน้าทั้งหมด และตัดข่าวเฉพาะหน้าปัจจุบัน
+  const totalPages = Math.ceil(news.length / PER_PAGE);
+  const pageItems = news.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  const handlePageChange = (_event: unknown, value: number) => {
+    setPage(value); // เปลี่ยนเฉพาะข่าวที่แสดง ไม่เลื่อนหน้าจอ
+  };
 
   useEffect(() => {
     getData()
@@ -42,8 +54,8 @@ export default function News() {
       {error && <p>เกิดข้อผิดพลาด: {error}</p>}
       <Grid container spacing={2}>
         {/* วนแสดงข้อมูลที่ได้จาก API */}
-        {/* แสดงแค่ 6 ข่าวแรก, md: 4 = 12/4 = 3 ข่าวต่อแถว */}
-        {news.slice(0, 6).map((a: NewsItem) => (
+        {/* แสดงหน้าละ 6 ข่าว, md: 4 = 12/4 = 3 ข่าวต่อแถว */}
+        {pageItems.map((a: NewsItem) => (
           <Grid size={{ xs: 12, sm: 6, md: 4 }} key={a.id}>
             <Card sx={{ height: "100%" }}>
               <CardMedia sx={{ height: 140 }} image={a.coverimage} title={a.name} />
@@ -62,6 +74,23 @@ export default function News() {
           </Grid>
         ))}
       </Grid>
+
+      {/* ปุ่มเลขหน้า (แสดงเมื่อมีมากกว่า 1 หน้า) */}
+      {totalPages > 1 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handlePageChange}
+          shape="rounded"
+          sx={{
+            mt: 3,
+            mb: 3,
+            "& .MuiPaginationItem-root": { bgcolor: "#e5e7eb", borderRadius: 1 },
+            "& .MuiPaginationItem-root.Mui-selected": { bgcolor: "#0b4a7a", color: "#fff" },
+            "& .MuiPaginationItem-root.Mui-selected:hover": { bgcolor: "#08385c" },
+          }}
+        />
+      )}
     </Container>
   );
 }
