@@ -1,20 +1,17 @@
-import AboutPet from "./components/about-pet";
-import Banner from "./components/banner";
-import ExecutiveMessage from "./components/executive-message";
+import { Routes, Route } from "react-router";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
-import News from "./components/news";
+import Home from "./pages/home";
+import History from "./pages/about/history";
 
 function App() {
   return (
     <>
       <Navbar />
-      <Banner />
-      <News />
-      <ExecutiveMessage />
-      <AboutPet />
-      <hr />
-      <hr />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about/history" element={<History />} />
+      </Routes>
       <Footer />
     </>
   );
