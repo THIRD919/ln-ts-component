@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
-import FacebookRounded from "@mui/icons-material/FacebookRounded";
 import MenuRounded from "@mui/icons-material/MenuRounded";
 import CloseRounded from "@mui/icons-material/CloseRounded";
-import ChatBubbleOutlineRounded from "@mui/icons-material/ChatBubbleOutlineRounded";
-import novelLogo from "../image/footer logo/logoNovel 1.png";
+import novelLogo from "../image/main logo/logoN.png";
+import facebookLogo from "../image/main logo/facebook-logo.png";
+import lineLogo from "../image/main logo/line logo.png";
 
 
 type NavItem = { label: string; href: string };
@@ -123,7 +123,21 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hoverCloseTimer = useRef<number | undefined>(undefined);
+  // เปิดเมนูด้วยการชี้เมาส์ เฉพาะจอ desktop ที่มีเมาส์ (มือถือ/แท็บเล็ตยังใช้การแตะเหมือนเดิม)
+  const canHover = () => window.matchMedia("(hover: hover) and (min-width: 992px)").matches;
+  const openOnHover = (label: string) => {
+    if (!canHover()) return;
+    window.clearTimeout(hoverCloseTimer.current);
+    setOpenMenu(label);
+  };
+  const closeOnHoverLeave = () => {
+    if (!canHover()) return;
+    // หน่วงเวลาเล็กน้อย กันเมนูปิดตอนเลื่อนเมาส์ผ่านช่องว่างระหว่างปุ่มกับแผงเมนู
+    hoverCloseTimer.current = window.setTimeout(() => setOpenMenu(null), 150);
+  };
   const closeMenus = () => {
+    window.clearTimeout(hoverCloseTimer.current);
     setOpenMenu(null);
     setIsMobileOpen(false);
   };
@@ -163,8 +177,9 @@ export default function Navbar() {
         <a className="flex shrink-0 items-center gap-2 min-[480px]:gap-3" href="/" aria-label="NOVEL CMU หน้าหลัก" onClick={closeMenus}>
           <img className="h-[52px] w-12 object-contain min-[992px]:h-[68px] min-[992px]:w-16" src={novelLogo} alt="" width="64" height="68" />
           <span className="grid gap-0.5">
-            <span className="text-xl leading-[1.2] font-bold text-[#15577c] min-[480px]:text-[21px] min-[1200px]:text-[25px]">NOVEL <span className="text-[#9267a6]">CMU</span></span>
-            <span className="text-[9px] leading-[1.6] text-[#647985] min-[480px]:text-[10px] min-[992px]:hidden min-[1200px]:block min-[1200px]:text-[11px]">ศูนย์สุขภาพสัตว์ มหาวิทยาลัยเชียงใหม่</span>
+            <span className="text-xl leading-[1] font-bold text-[#15577c] min-[480px]:text-[21px] min-[1200px]:text-[25px]">NOVEL <span className="text-[#9267a6]">CMU</span></span>
+            <span className="text-[9px] leading-[1] text-[#647985] min-[480px]:text-[10px] min-[992px]:hidden min-[1200px]:block min-[1200px]:text-[4.3px]">NORTHERN REGIONAL VETERINARY HEALTHCARE AND LEARNING CENTER</span>
+            <span className="text-[9px] leading-[1] text-[#004c79] min-[480px]:text-[10px] min-[992px]:hidden min-[1200px]:block min-[1200px]:text-[10px]">ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ</span>
           </span>
         </a>
         <button
@@ -185,7 +200,12 @@ export default function Navbar() {
               const panelId = `nav-panel-${index}`;
               const isCurrent = Boolean(item.href && (window.location.pathname === `/${item.href}` || (item.href === "home" && window.location.pathname === "/")));
               return (
-                <li key={item.label} className={item.groups ? "static" : "relative"}>
+                <li
+                  key={item.label}
+                  className={item.groups ? "static" : "relative"}
+                  onMouseEnter={item.href ? undefined : () => openOnHover(item.label)}
+                  onMouseLeave={item.href ? undefined : closeOnHoverLeave}
+                >
                   {item.href ? (
                     <a className={`${navLinkClasses} text-[#3e5664] aria-[current=page]:bg-[#edf5f9] aria-[current=page]:text-[#14577b] min-[992px]:aria-[current=page]:after:absolute min-[992px]:aria-[current=page]:after:bottom-[3px] min-[992px]:aria-[current=page]:after:left-1/2 min-[992px]:aria-[current=page]:after:h-[3px] min-[992px]:aria-[current=page]:after:w-4 min-[992px]:aria-[current=page]:after:-translate-x-1/2 min-[992px]:aria-[current=page]:after:rounded min-[992px]:aria-[current=page]:after:bg-[#15577c] min-[992px]:aria-[current=page]:after:content-['']`} href={item.href} aria-current={isCurrent ? "page" : undefined} onClick={closeMenus}>
                       {item.label}
@@ -198,7 +218,7 @@ export default function Navbar() {
                       className={`${navLinkClasses} ${isOpen ? "bg-[#edf5f9] text-[#14577b]" : "bg-transparent text-[#3e5664]"}`}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      onClick={() => setOpenMenu(isOpen ? null : item.label)}
+                      onClick={() => setOpenMenu(isOpen && !canHover() ? null : item.label)}
                     >
                       {item.label}<ExpandMoreRounded className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-[#15577c]" : "text-[#8296a2]"}`} fontSize="small" />
                     </button>
@@ -235,10 +255,10 @@ export default function Navbar() {
           </ul>
           <div className="flex gap-2 border-t border-[#e3edf2] pt-4 min-[992px]:border-t-0 min-[992px]:border-l min-[992px]:pt-0 min-[992px]:pl-3 min-[1200px]:pl-5" aria-label="ช่องทางโซเชียล">
             <a className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#edf5f9] text-[#15577c] transition duration-150 hover:-translate-y-0.5 hover:bg-[#dfedf5]" href="https://www.facebook.com/NOVEL.VMCMU/" target="_blank" rel="noreferrer" aria-label="Facebook (เปิดแท็บใหม่)">
-              <FacebookRounded fontSize="small" />
+              <img className="h-5 w-5" src={facebookLogo} alt="" width="20" height="20" />
             </a>
             <a className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl bg-[#edf7ef] px-3 text-xs font-bold text-[#237442] transition duration-150 hover:-translate-y-0.5 hover:bg-[#dff0e3]" href="https://line.me/" target="_blank" rel="noreferrer" aria-label="LINE (เปิดแท็บใหม่)">
-              <ChatBubbleOutlineRounded fontSize="small" /><span>LINE</span>
+              <img className="h-5 w-5" src={lineLogo} alt="" width="20" height="20" /><span>LINE</span>
             </a>
           </div>
         </div>

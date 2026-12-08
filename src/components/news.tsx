@@ -49,8 +49,14 @@ export default function News() {
 
   return (
     <Container maxWidth="md">
-      <div>
-        <h1>ข่าวประชาสัมพันธ์</h1>
+      <div className="mt-10 mb-6 border-b border-[#e3edf2] pb-4 sm:mt-14 sm:mb-8">
+        <h1 className="flex items-center gap-3 text-2xl leading-tight font-bold text-[#15577c] sm:text-3xl">
+          <span className="h-8 w-1.5 shrink-0 rounded-full bg-[#9267a6] sm:h-9" aria-hidden="true" />
+          ข่าวประชาสัมพันธ์
+        </h1>
+        <p className="mt-0 pl-[18px] text-sm text-[#647985] sm:text-base">
+          ติดตามข่าวสารและกิจกรรมล่าสุดของศูนย์
+        </p>
       </div>
       {loading && <p>กำลังโหลด...</p>}
       {error && <p>เกิดข้อผิดพลาด: {error}</p>}
