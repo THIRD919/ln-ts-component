@@ -39,7 +39,7 @@ export default function AboutPet() {
           />
           ความรู้ต่างๆเกี่ยวกับสัตว์เลี้ยง
         </h1>
-        <p className="mt-0 pl-[18px] text-sm text-[#647985] sm:text-base">
+        <p className="mt-0 pl-4.5 text-sm text-[#647985] sm:text-base">
           สาระน่ารู้และวิธีดูแลสัตว์เลี้ยง จากทีมสัตวแพทย์ของศูนย์
         </p>
       </div>

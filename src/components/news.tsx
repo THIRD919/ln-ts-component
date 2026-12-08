@@ -54,7 +54,7 @@ export default function News() {
           <span className="h-8 w-1.5 shrink-0 rounded-full bg-[#9267a6] sm:h-9" aria-hidden="true" />
           ข่าวประชาสัมพันธ์
         </h1>
-        <p className="mt-0 pl-[18px] text-sm text-[#647985] sm:text-base">
+        <p className="mt-0 pl-4.5 text-sm text-[#647985] sm:text-base">
           ติดตามข่าวสารและกิจกรรมล่าสุดของศูนย์
         </p>
       </div>

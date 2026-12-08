@@ -1,7 +1,7 @@
 import AboutPet from "./components/about-pet";
 import Banner from "./components/banner";
+import ExecutiveMessage from "./components/executive-message";
 import Footer from "./components/footer";
-// import Header from "./components/header";
 import Navbar from "./components/navbar";
 import News from "./components/news";
 
@@ -11,10 +11,9 @@ function App() {
       <Navbar />
       <Banner />
       <News />
+      <ExecutiveMessage />
       <AboutPet />
-      {/* <Header /> */}
       <hr />
-      {/* <h2>Hello</h2> */}
       <hr />
       <Footer />
     </>

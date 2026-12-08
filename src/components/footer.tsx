@@ -16,9 +16,7 @@ import PhoneIphoneRounded from "@mui/icons-material/PhoneIphoneRounded";
 import LocalPhoneRounded from "@mui/icons-material/LocalPhoneRounded";
 import EmailRounded from "@mui/icons-material/EmailRounded";
 import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
-import logo from "../image/main logo/2.png";
-import facebookLogo from "../image/main logo/facebook-logo.png";
-import lineLogo from "../image/main logo/line logo.png";
+import { logo, facebookLogo, lineLogo } from "../image";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -107,7 +105,7 @@ function IconLink({ link, note }: { link: FooterLink; note?: ReactNode }) {
       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#a9d6e8] ring-1 ring-white/15 transition-colors duration-150 group-hover:bg-white group-hover:text-[#15577c]">
         <Icon sx={{ fontSize: 18 }} />
       </span>
-      <span className="min-w-0 pt-1.5 leading-5 break-words">
+      <span className="min-w-0 pt-1.5 leading-5 wrap-break-word">
         {link.label}
         {note && <span className="ml-2 text-xs text-white/55">{note}</span>}
         {link.external && (

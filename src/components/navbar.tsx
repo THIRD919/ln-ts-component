@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
 import MenuRounded from "@mui/icons-material/MenuRounded";
 import CloseRounded from "@mui/icons-material/CloseRounded";
-import novelLogo from "../image/main logo/logoN.png";
-import facebookLogo from "../image/main logo/facebook-logo.png";
-import lineLogo from "../image/main logo/line logo.png";
+import { novelLogo, facebookLogo, lineLogo } from "../image";
 
 
 type NavItem = { label: string; href: string };
