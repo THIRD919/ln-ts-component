@@ -17,7 +17,7 @@ type MenuItem = {
 };
 
 const menuItems: MenuItem[] = [
-  { label: "หน้าหลัก", href: "home" },
+  { label: "หน้าหลัก", href: "/home" },
   {
     label: "เกี่ยวกับเรา",
     children: [
@@ -196,7 +196,7 @@ export default function Navbar() {
             {menuItems.map((item, index) => {
               const isOpen = openMenu === item.label;
               const panelId = `nav-panel-${index}`;
-              const isCurrent = Boolean(item.href && (window.location.pathname === `/${item.href}` || (item.href === "home" && window.location.pathname === "/")));
+              const isCurrent = Boolean(item.href && (window.location.pathname === item.href || (item.href === "/home" &&window.location.pathname === "/")));
               return (
                 <li
                   key={item.label}
