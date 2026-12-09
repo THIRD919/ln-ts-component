@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html {
+  /* จองพื้นที่ scrollbar ไว้เสมอ กัน layout (navbar) ขยับเวลาสลับระหว่างหน้ายาว/หน้าสั้น */
+  scrollbar-gutter: stable;
+}
+
 :root {
   font-family: "Noto Sans Thai", serif;
   color: #334155;

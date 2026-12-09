@@ -18,6 +18,7 @@ interface PetImage {
   alt: string;
 }
 
+// รูปภาพและคำอธิบายของแต่ละรูป
 const images: PetImage[] = [
   { src: aboutPet1, alt: "คลินิกฝังเข็มสำหรับสัตว์เลี้ยง" },
   { src: aboutPet2, alt: "สาระน่ารู้เกี่ยวกับสัตว์เลี้ยง ภาพที่ 2" },

@@ -10,8 +10,6 @@ export default function Home() {
         <News />
         <ExecutiveMessage />
         <AboutPet />
-        <hr />
-        <hr />
     </>
   )
 }
