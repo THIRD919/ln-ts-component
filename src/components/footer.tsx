@@ -44,8 +44,13 @@ const aboutLinks: FooterLink[] = [
 ];
 
 const moreLinks: FooterLink[] = [
-  { label: "ติดต่อเรา", href: "/contact", icon: ContactSupportRounded },
-  { label: "นโยบายความเป็นส่วนตัว", href: "/privacy", icon: PrivacyTipRounded },
+  { label: "ติดต่อเรา", href: "/contacts/contact", icon: ContactSupportRounded },
+  {
+    label: "นโยบายความเป็นส่วนตัว",
+    href: "https://vmcmu.vet.cmu.ac.th/pages/PDPA/PDPA#gallery",
+    icon: PrivacyTipRounded,
+    external: true,
+  },
   {
     label: "เว็บไซต์คณะสัตวแพทยศาสตร์ มช.",
     href: "https://vmcmu.vet.cmu.ac.th/",

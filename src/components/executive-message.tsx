@@ -20,12 +20,15 @@ const title = "สารจากผู้บริหาร";
 // ย่อหน้าเปิด (แสดงก่อนกล่อง "หัวใจสำคัญ")
 const introParagraphs: ReactNode[] = [
   <>
-    ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ (Northern Regional Veterinary Healthcare
-    and Learning Center: NOVEL) ก่อตั้งขึ้นภายใต้คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่
-    ด้วยปณิธานที่จะเป็น{" "}
-    <Highlight>โรงพยาบาลสัตว์ส่งต่อและศูนย์การเรียนรู้ทางสัตวแพทย์ระดับสากล</Highlight>{" "}
-    โดยมุ่งพัฒนาระบบบริการสุขภาพสัตว์ที่มีคุณภาพ เชื่อมโยงการรักษาพยาบาล การเรียนการสอน การวิจัย
-    และการบริการวิชาการเข้าด้วยกัน เพื่อสร้างประโยชน์สูงสุดต่อสัตว์ป่วย เจ้าของสัตว์
+    ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ (Northern Regional
+    Veterinary Healthcare and Learning Center: NOVEL)
+    ก่อตั้งขึ้นภายใต้คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่ ด้วยปณิธานที่จะเป็น{" "}
+    <Highlight>
+      โรงพยาบาลสัตว์ส่งต่อและศูนย์การเรียนรู้ทางสัตวแพทย์ระดับสากล
+    </Highlight>{" "}
+    โดยมุ่งพัฒนาระบบบริการสุขภาพสัตว์ที่มีคุณภาพ เชื่อมโยงการรักษาพยาบาล
+    การเรียนการสอน การวิจัย และการบริการวิชาการเข้าด้วยกัน
+    เพื่อสร้างประโยชน์สูงสุดต่อสัตว์ป่วย เจ้าของสัตว์
     และวิชาชีพสัตวแพทย์ของประเทศ
   </>,
   <>
@@ -45,8 +48,8 @@ const coreBox = {
   body: (
     <>
       คือการเป็น Veterinary Referral Hospital
-      ที่สามารถเชื่อมโยงการดูแลรักษาสัตว์ป่วยระหว่างคลินิกสัตวแพทย์ โรงพยาบาลสัตว์
-      และสถาบันการศึกษาทั่วภาคเหนือ
+      ที่สามารถเชื่อมโยงการดูแลรักษาสัตว์ป่วยระหว่างคลินิกสัตวแพทย์
+      โรงพยาบาลสัตว์ และสถาบันการศึกษาทั่วภาคเหนือ
       เพื่อให้สัตว์ป่วยได้รับการรักษาที่เหมาะสมตามศักยภาพของแต่ละหน่วยบริการ
       พร้อมทั้งสนับสนุนการแลกเปลี่ยนองค์ความรู้และประสบการณ์ทางวิชาชีพระหว่างสัตวแพทย์ผู้ประกอบวิชาชีพ
     </>
@@ -57,11 +60,15 @@ const coreBox = {
 const visionParagraph: ReactNode = (
   <>
     ในปี พ.ศ. 2569 ศูนย์ได้กำหนด{" "}
-    <Highlight>Quality Beyond Treatment: Excellence in Referral and Client Experience</Highlight>{" "}
-    เป็นแนวทางสำคัญในการพัฒนาองค์กร โดยมุ่งยกระดับทั้งคุณภาพการรักษาและประสบการณ์ของผู้รับบริการ
-    (Client Experience) ตั้งแต่ระบบการนัดหมาย การรับส่งต่อผู้ป่วย การสื่อสารข้อมูลทางการแพทย์
-    การประสานงานกับสัตวแพทย์ผู้ส่งต่อ การดูแลเจ้าของสัตว์ระหว่างการรักษา
-    ตลอดจนการติดตามผลหลังการรักษา เพื่อให้ทุกกระบวนการมีมาตรฐาน โปร่งใส รวดเร็ว
+    <Highlight>
+      Quality Beyond Treatment: Excellence in Referral and Client Experience
+    </Highlight>{" "}
+    เป็นแนวทางสำคัญในการพัฒนาองค์กร
+    โดยมุ่งยกระดับทั้งคุณภาพการรักษาและประสบการณ์ของผู้รับบริการ (Client
+    Experience) ตั้งแต่ระบบการนัดหมาย การรับส่งต่อผู้ป่วย
+    การสื่อสารข้อมูลทางการแพทย์ การประสานงานกับสัตวแพทย์ผู้ส่งต่อ
+    การดูแลเจ้าของสัตว์ระหว่างการรักษา ตลอดจนการติดตามผลหลังการรักษา
+    เพื่อให้ทุกกระบวนการมีมาตรฐาน โปร่งใส รวดเร็ว
     และสร้างความเชื่อมั่นแก่ผู้รับบริการและสัตวแพทย์เครือข่าย
   </>
 );
@@ -91,7 +98,8 @@ const slogan =
 /* ------------------------------------------------------------------ */
 
 // กล่องโปร่งแสงที่ใช้ซ้ำ
-const glassBox = "rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm";
+const glassBox =
+  "rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm";
 
 export default function ExecutiveMessage() {
   return (
@@ -132,11 +140,15 @@ export default function ExecutiveMessage() {
             <TrackChangesIcon fontSize="small" className="text-[#fde68a]" />
             {coreBox.title}
           </h3>
-          <p className="text-sm leading-relaxed text-white/85">{coreBox.body}</p>
+          <p className="text-sm leading-relaxed text-white/85">
+            {coreBox.body}
+          </p>
         </div>
 
         {/* ย่อหน้าวิสัยทัศน์ */}
-        <p className="text-sm leading-relaxed text-white/90 sm:text-[15px]">{visionParagraph}</p>
+        <p className="text-sm leading-relaxed text-white/90 sm:text-[15px]">
+          {visionParagraph}
+        </p>
 
         {/* การ์ด: มือถือ 1 คอลัมน์, จอใหญ่ 2 คอลัมน์ */}
         <div className="my-6 grid gap-4 sm:grid-cols-2">
@@ -146,15 +158,21 @@ export default function ExecutiveMessage() {
                 {card.icon}
                 {card.title}
               </h3>
-              <p className="text-xs leading-relaxed text-white/80 sm:text-[13px]">{card.body}</p>
+              <p className="text-xs leading-relaxed text-white/80 sm:text-[13px]">
+                {card.body}
+              </p>
             </div>
           ))}
         </div>
 
         {/* ปิดท้าย */}
         <div className="border-t border-white/20 pt-5">
-          <p className="text-xs leading-relaxed text-white/75 sm:text-[13px]">{closing}</p>
-          <p className="mt-4 text-base font-medium italic sm:text-lg">"{slogan}"</p>
+          <p className="text-xs leading-relaxed text-white/75 sm:text-[13px]">
+            {closing}
+          </p>
+          <p className="mt-4 text-base font-medium italic sm:text-lg">
+            "{slogan}"
+          </p>
         </div>
       </section>
     </Container>
