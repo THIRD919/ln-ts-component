@@ -33,6 +33,9 @@ import HematologyLab from "./pages/services/hematology-lab";
 import Icu from "./pages/services/icu";
 import Emergency from "./pages/services/emergency";
 import InternalMedicine from "./pages/services/internal-medicine";
+import Announcements from "./pages/news/announcements";
+import PetKnowledge from "./pages/news/pet-knowledge";
+import Contact from "./pages/contacts/contact";
 
 function App() {
   return (
@@ -73,6 +76,9 @@ function App() {
         <Route path="/services/icu" element={<Icu />} />
         <Route path="/services/emergency" element={<Emergency />} />
         <Route path="/services/internal-medicine" element={<InternalMedicine />} />
+        <Route path="/news/announcements" element={<Announcements />} />
+        <Route path="/news/pet-knowledge" element={<PetKnowledge />} />
+        <Route path="/contacts/contact" element={<Contact />} />
       </Routes>
       </main>
       <Footer />

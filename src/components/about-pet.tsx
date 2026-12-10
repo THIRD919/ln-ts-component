@@ -23,7 +23,10 @@ const images: PetImage[] = [
   { src: aboutPet1, alt: "คลินิกฝังเข็มสำหรับสัตว์เลี้ยง" },
   { src: aboutPet2, alt: "สาระน่ารู้เกี่ยวกับสัตว์เลี้ยง ภาพที่ 2" },
   { src: aboutPet3, alt: "สาระน่ารู้เกี่ยวกับสัตว์เลี้ยง ภาพที่ 3" },
-  { src: aboutPet4, alt: "หากสัตว์เลี้ยงตกใจเสียงพลุในวันลอยกระทงควรทำอย่างไร" },
+  {
+    src: aboutPet4,
+    alt: "หากสัตว์เลี้ยงตกใจเสียงพลุในวันลอยกระทงควรทำอย่างไร",
+  },
 ];
 
 export default function AboutPet() {
@@ -57,7 +60,11 @@ export default function AboutPet() {
                   image={img.src}
                   alt={img.alt}
                   loading="lazy"
-                  sx={{ aspectRatio: "3 / 4", objectFit: "cover", objectPosition: "top" }}
+                  sx={{
+                    aspectRatio: "3 / 4",
+                    objectFit: "cover",
+                    objectPosition: "top",
+                  }}
                 />
               </CardActionArea>
             </Card>
@@ -66,7 +73,12 @@ export default function AboutPet() {
       </Grid>
 
       {/* ดูรูปขนาดเต็ม */}
-      <Dialog open={selected !== null} onClose={() => setSelected(null)} maxWidth="md" scroll="body">
+      <Dialog
+        open={selected !== null}
+        onClose={() => setSelected(null)}
+        maxWidth="md"
+        scroll="body"
+      >
         <IconButton
           aria-label="ปิด"
           onClick={() => setSelected(null)}
@@ -82,7 +94,11 @@ export default function AboutPet() {
           <CloseIcon />
         </IconButton>
         {selected && (
-          <img src={selected.src} alt={selected.alt} className="block h-auto w-full" />
+          <img
+            src={selected.src}
+            alt={selected.alt}
+            className="block h-auto w-full"
+          />
         )}
       </Dialog>
     </Container>
