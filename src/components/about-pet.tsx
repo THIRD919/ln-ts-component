@@ -8,10 +8,10 @@ import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 
-import aboutPet1 from "../image/about-pet/about-pet-1.png";
-import aboutPet2 from "../image/about-pet/about-pet-2.png";
-import aboutPet3 from "../image/about-pet/about-pet-3.png";
-import aboutPet4 from "../image/about-pet/about-pet-4.jpg";
+import aboutPet1 from "../image/about-pet/about-pet-1.webp";
+import aboutPet2 from "../image/about-pet/about-pet-2.webp";
+import aboutPet3 from "../image/about-pet/about-pet-3.webp";
+import aboutPet4 from "../image/about-pet/about-pet-4.webp";
 
 interface PetImage {
   src: string;

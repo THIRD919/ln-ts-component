@@ -1,4 +1,4 @@
-import bannerImage from "../image/banner/HeroCarousel-1.png";
+import bannerImage from "../image/banner/HeroCarousel-1.webp";
 
 export default function Banner() {
   return (
