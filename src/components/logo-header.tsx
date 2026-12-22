@@ -5,7 +5,7 @@ import { vetCmuLogo, novelCmuLogo, cmuSealLogo } from "../image";
 const title = "ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ";
 
 const logos = [
-  { src: vetCmuLogo,   alt: "คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่", size: "h-24 md:h-32" },
+  { src: vetCmuLogo,   alt: "คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่",  size: "h-24 md:h-32" },
   { src: novelCmuLogo, alt: "NOVEL CMU",                            size: "h-32 md:h-60" }, // ตัวกลางใหญ่กว่า
   { src: cmuSealLogo,  alt: "มหาวิทยาลัยเชียงใหม่",                   size: "h-24 md:h-32" },
 ];
