@@ -1,6 +1,9 @@
 import { Routes, Route } from "react-router";
-import Footer from "./components/footer";
-import Navbar from "./components/navbar";
+import PublicLayout from "./layouts/PublicLayout";
+import ProtectedRoute from "./auth/ProtectedRoute";
+import Login from "./pages/admin/Login";
+import AdminLayout from "./pages/admin/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
 import Home from "./pages/home";
 import History from "./pages/about/history";
 import Mission from "./pages/about/mission";
@@ -39,10 +42,8 @@ import Contact from "./pages/contacts/contact";
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1">
-      <Routes>
+    <Routes>
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/about/history" element={<History />} />
@@ -79,10 +80,16 @@ function App() {
         <Route path="/news/announcements" element={<Announcements />} />
         <Route path="/news/pet-knowledge" element={<PetKnowledge />} />
         <Route path="/contacts/contact" element={<Contact />} />
-      </Routes>
-      </main>
-      <Footer />
-    </div>
+      </Route>
+
+      <Route path="/admin/login" element={<Login />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+        </Route>
+      </Route>
+    </Routes>
   );
 }
 
